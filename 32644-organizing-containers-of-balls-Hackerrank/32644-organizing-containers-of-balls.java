@@ -3,30 +3,60 @@ import java.util.*;
 
 public class Solution {
 
-    public static long taumBday(int b, int w, int bc, int wc, int z) {
+    public static String organizingContainers(List<List<Integer>> container) {
 
-        long blackCost = Math.min(bc, (long) wc + z);
-        long whiteCost = Math.min(wc, (long) bc + z);
+        int n = container.size();
 
-        return (long) b * blackCost + (long) w * whiteCost;
+        long[] containerSum = new long[n];
+        long[] ballSum = new long[n];
+
+        // Calculate row sums and column sums
+        for (int i = 0; i < n; i++) {
+            for (int j = 0; j < n; j++) {
+
+                containerSum[i] += container.get(i).get(j);
+                ballSum[j] += container.get(i).get(j);
+            }
+        }
+
+        // Sort both arrays
+        Arrays.sort(containerSum);
+        Arrays.sort(ballSum);
+
+        // Compare both arrays
+        for (int i = 0; i < n; i++) {
+            if (containerSum[i] != ballSum[i]) {
+                return "Impossible";
+            }
+        }
+
+        return "Possible";
     }
 
     public static void main(String[] args) {
 
         Scanner sc = new Scanner(System.in);
 
-        int t = sc.nextInt();
+        int q = sc.nextInt();
 
-        while (t-- > 0) {
+        while (q-- > 0) {
 
-            int b = sc.nextInt();
-            int w = sc.nextInt();
+            int n = sc.nextInt();
 
-            int bc = sc.nextInt();
-            int wc = sc.nextInt();
-            int z = sc.nextInt();
+            List<List<Integer>> container = new ArrayList<List<Integer>>();
 
-            System.out.println(taumBday(b, w, bc, wc, z));
+            for (int i = 0; i < n; i++) {
+
+                List<Integer> row = new ArrayList<Integer>();
+
+                for (int j = 0; j < n; j++) {
+                    row.add(sc.nextInt());
+                }
+
+                container.add(row);
+            }
+
+            System.out.println(organizingContainers(container));
         }
 
         sc.close();
